@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { profile, projects, publications, experience, education } from './content';
-import { External, ProjectCard, PublicationRow } from './components';
+import { External, ProjectRow, PublicationRow } from './components';
 
 const nav = [{ label: 'Home', id: 'home' }, { label: 'Work', id: 'work' }, { label: 'Publications', id: 'publications' }, { label: 'About', id: 'about' }];
 
@@ -41,7 +41,7 @@ export default function App() {
         </div>
         <aside className="hero-aside"><span className="category">Currently</span><p>Associate AI Engineer<br/>Punjab Information Technology Board</p><p>Research Assistant<br/>FAST-NUCES</p><span className="location">Lahore, Pakistan</span></aside>
       </section>
-      <section id="work" className="section" aria-labelledby="work-title"><div className="section-heading"><h2 id="work-title">Selected work</h2><span>Engineering & research</span></div><div className="project-grid">{projects.map(project => <ProjectCard project={project} key={project.slug}/>)}</div></section>
+      <section id="work" className="section" aria-labelledby="work-title"><div className="section-heading"><h2 id="work-title">Selected work</h2><span>Engineering & research</span></div><ol className="project-list" role="list">{projects.map((project, index) => <ProjectRow project={project} index={index} key={project.slug}/>)}</ol></section>
       <section id="publications" className="section" aria-labelledby="pub-title"><div className="section-heading"><h2 id="pub-title">Publications</h2></div>{publications.map(paper => <PublicationRow key={paper.title} paper={paper}/>)}</section>
       <section id="experience" className="section" aria-labelledby="experience-title"><div className="section-heading"><h2 id="experience-title">Experience</h2></div>{experience.map(item => <article className="experience-row" key={item.role}><p className="date">{item.date}</p><div><h3>{item.role}</h3><p className="organization">{item.organization}</p><p>{item.description}</p></div></article>)}</section>
       <section id="about" className="section" aria-labelledby="about-title"><div className="section-heading"><h2 id="about-title">Education & about</h2></div><div className="about-grid"><div><h3>{education.degree}</h3><p className="organization">{education.institution}</p><p className="date">{education.date} · {education.graduation}</p><p>CGPA {education.cgpa}</p><p>Dean's List · {education.honors.join(', ')}</p></div><div><p>I’m interested in representation learning, language model reasoning and building reliable AI systems. My work spans experimental machine learning, inference infrastructure and software engineering.</p></div></div></section>

@@ -9,6 +9,11 @@ test('content, verified links and public CV', async ({ page, request }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('Ali Hassan Khan');
   await expect(page.locator('#work h3')).toHaveText(projectNames);
+  await expect(page.locator('#work .project-number')).toHaveText(['01', '02', '03', '04', '05', '06']);
+  await expect(page.locator('#work .project-row')).toHaveCount(6);
+  await expect(page.locator('#work img, #work svg, #work figure, #work [role="img"], #work details')).toHaveCount(0);
+  await expect(page.locator('#italix')).toContainText('adapters still experimental');
+  await expect(page.locator('#causalperturb')).toContainText('inconclusive development evidence');
   await expect(page.locator('#work a[href*="github.com"]')).toHaveCount(6);
   await expect(page.locator('#work')).not.toContainText(/RAG|DocFlow|Developer Memory/);
   await expect(page.locator('#publications .status')).toHaveText(['Published', 'Accepted', 'Accepted']);
@@ -20,7 +25,7 @@ test('content, verified links and public CV', async ({ page, request }) => {
   expect(errors).toEqual([]);
 });
 
-test('navigation, direct reload, legacy route and project notes', async ({ page }) => {
+test('navigation, direct reload, legacy route and keyboard access', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.getByRole('navigation').getByRole('link', { name: 'Publications' }).click();
@@ -29,9 +34,10 @@ test('navigation, direct reload, legacy route and project notes', async ({ page 
   await expect(page.locator('#pub-title')).toBeInViewport();
   await page.goto('/#/research/ataraxia');
   await expect(page.locator('#ataraxia')).toBeInViewport();
-  await page.locator('#ataraxia summary').focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#ataraxia details')).toHaveAttribute('open', '');
+  const repository = page.getByRole('link', { name: 'GitHub for Ataraxia (opens in new tab)' });
+  await repository.focus();
+  await expect(repository).toBeFocused();
+  await expect(repository).toHaveAttribute('href', 'https://github.com/ali-hassann-khan/Ataraxia');
 });
 
 test('theme persists and clipboard citation includes correct status', async ({ page, context }) => {

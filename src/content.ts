@@ -12,13 +12,9 @@ export type Link = { label: string; href: string };
 export type Project = {
   slug: string;
   name: string;
-  category: string;
   description: string;
   tags: string[];
-  status: string;
   links: Link[];
-  diagram: string[];
-  image?: { src: string; alt: string; caption: string };
   detail: string;
 };
 
@@ -26,54 +22,45 @@ const repository = (name: string): Link => ({ label: 'GitHub', href: `https://gi
 
 export const projects: Project[] = [
   {
-    slug: 'ataraxia', name: 'Ataraxia', category: 'Recommendation systems',
-    description: 'A multimodal short-video recommendation system combining semantic and affective video understanding, vector representations, personalized ranking and a mobile application.',
+    slug: 'ataraxia', name: 'Ataraxia',
+    description: 'A final-year research prototype for personalized short-video recommendations using semantic and affective video signals, vector representations and a mobile app.',
     tags: ['Multimodal AI', 'FastAPI', 'React Native', 'Preference modelling'],
-    status: 'Active final-year project · Research prototype',
     links: [repository('Ataraxia')],
-    diagram: ['Video & transcript', 'Semantic + affect signals', 'Vector catalogue', 'Recommendation API', 'Mobile feed'],
     detail: 'The repository brings together video annotation, dense text embeddings, a PostgreSQL/pgvector catalogue, preference onboarding and a mobile application. The components support ongoing research into personalized ranking.',
   },
   {
-    slug: 'cacherlm', name: 'CacheRLM', category: 'Inference systems',
-    description: 'An experimental testbed for recursive language models, prefix-cache reuse and recursive execution with local vLLM inference.',
+    slug: 'cacherlm', name: 'CacheRLM',
+    description: 'An experimental testbed for recursive language model execution and vLLM prefix-cache reuse, exploring adaptive KV-cache management.',
     tags: ['RLMs', 'vLLM', 'KV cache'],
-    status: 'Research & engineering experiment', links: [repository('cacherlm')],
-    diagram: ['Root model', 'REPL', 'Child call', 'vLLM'],
+    links: [repository('cacherlm')],
     detail: 'Builds on the upstream RLM package to investigate child-response dataflow, execution reliability and stock prefix-cache measurements. Adaptive cache management is a research objective.',
   },
   {
-    slug: 'swarmfl', name: 'SwarmFL', category: 'Distributed AI',
-    description: 'An experimental open-source framework for cost-aware consultation and collaboration between independently managed specialist models.',
+    slug: 'swarmfl', name: 'SwarmFL',
+    description: 'An experimental open-source framework for cost-aware specialist model collaboration, co-maintained with Saad Bin Ather and Muhammad Saif.',
     tags: ['Federated learning', 'Flower', 'Python'],
-    status: 'Open source · ICCII 2026 accepted paper',
     links: [repository('SwarmFL'), { label: 'PyPI', href: 'https://pypi.org/project/swarmfl/' }, { label: 'Docs', href: 'https://swarmfl.readthedocs.io/en/latest/' }],
-    diagram: ['Specialists', 'Consultation', 'Fusion'],
     detail: 'Maintained with Saad Bin Ather and Muhammad Saif. The framework uses Flower for federated collaboration, consultation and dynamic prediction fusion.',
   },
   {
-    slug: 'italix', name: 'ITALIX.ai', category: 'Local AI infrastructure',
-    description: 'A local-first AI gateway for engineering workloads, controlled model adaptation, evaluation-gated deployment and model routing.',
+    slug: 'italix', name: 'ITALIX.ai',
+    description: 'I contributed to Saad Bin Ather’s local-first AI gateway for model routing and evaluation-gated adaptation, with adapters still experimental and savings unmeasured.',
     tags: ['MLX', 'LoRA', 'Model routing'],
-    status: 'Collaborative prototype', links: [repository('italix.ai')],
-    diagram: ['Feedback', 'MLX LoRA', 'Evaluation', 'Routing'],
+    links: [repository('italix.ai')],
     detail: 'Original project by Saad Bin Ather. I contributed to the model-learning pipeline, hybrid triage, multi-model inference and dataset audit tooling. Adapters remain experimental and savings are unmeasured.',
   },
   {
-    slug: 'causalperturb', name: 'CausalPerturb-Bench', category: 'Computational biology',
-    description: 'A benchmark investigating whether causal graph structures improve gene-expression response prediction for unseen genetic perturbations.',
+    slug: 'causalperturb', name: 'CausalPerturb-Bench',
+    description: 'A benchmark extending SCCVAE and GEARS to compare graph-based and graph-free gene-expression predictions on unseen perturbations, with inconclusive development evidence.',
     tags: ['GNNs', 'Causal discovery', 'PyTorch'],
-    status: 'Experimental evaluation', links: [repository('CausalPerturb-Bench')],
-    diagram: ['Held-out targets', 'Graph / controls', 'Paired evaluation'],
+    links: [repository('CausalPerturb-Bench')],
     detail: 'The project adds split preparation, graph discovery, graph and graph-free predictors, and evaluation to upstream SCCVAE (Liu, Zhang and Uhler) and GEARS (Roohani, Huang and Leskovec). Development evidence remains inconclusive.',
   },
   {
-    slug: 'escape-city', name: 'Evolving Escape City', category: 'Interactive AI simulation',
+    slug: 'escape-city', name: 'Evolving Escape City',
     description: 'An interactive stealth simulation with procedurally generated environments and AI agents that navigate, search, coordinate and pursue the player.',
     tags: ['A*', 'Genetic algorithms', 'Behaviour trees', 'React'],
-    status: 'Interactive engineering project', links: [repository('AI-Stealth-Game')],
-    diagram: ['City generation', 'Perception', 'Agent decisions', 'Pathfinding'],
-    image: { src: '/projects/escape-city.jpg', alt: 'Actual gameplay in debug mode showing city blocks, guard patrol paths, vision cones, the player and keycard', caption: 'Gameplay capture · debug view' },
+    links: [repository('AI-Stealth-Game')],
     detail: 'A browser-based simulation combining search, a custom game loop, agent coordination and genetic-algorithm adaptation across rounds.',
   },
 ];

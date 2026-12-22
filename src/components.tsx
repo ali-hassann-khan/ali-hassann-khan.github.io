@@ -7,32 +7,18 @@ export function External({ href, children }: { href: string; children: ReactNode
   return <a href={href} target="_blank" rel="noopener noreferrer">{children}<span aria-hidden="true" className="arrow">↗</span><span className="sr-only"> (opens in new tab)</span></a>;
 }
 
-function Diagram({ project }: { project: Project }) {
-  if (project.image) return <figure className="project-image"><img src={project.image.src} alt={project.image.alt} width="1100" height="720" loading="lazy"/><figcaption>{project.image.caption}</figcaption></figure>;
-  return <figure className={'diagram diagram-' + project.slug}>
-    <figcaption>System overview</figcaption>
-    <div className="diagram-flow" role="img" aria-label={project.diagram.join(' to ')}>
-      {project.diagram.map((node, index) => <div className="diagram-step" key={node}>
-        {index > 0 && <span className="connector" aria-hidden="true">→</span>}
-        <span className="node">{node}</span>
-      </div>)}
+export function ProjectRow({ project, index }: { project: Project; index: number }) {
+  return <li className="project-row" id={project.slug}>
+    <span className="project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+    <h3 className="project-name">{project.name}</h3>
+    <div className="project-summary">
+      <p className="project-description">{project.description}</p>
+      <p className="project-tags">{project.tags.join(' · ')}</p>
     </div>
-  </figure>;
-}
-
-export function ProjectCard({ project }: { project: Project }) {
-  return <article className={'project project-' + project.slug} id={project.slug}>
-    <Diagram project={project}/>
-    <div className="project-body">
-      <p className="category">{project.category}</p>
-      <h3>{project.name}</h3>
-      <p>{project.description}</p>
-      <p className="tags">{project.tags.join(' · ')}</p>
-      <p className="project-status">{project.status}</p>
-      <details><summary>Project notes</summary><p>{project.detail}</p></details>
-      <div className="links">{project.links.map(link => <External key={link.href} href={link.href}>{link.label}</External>)}</div>
+    <div className="project-links">
+      {project.links.map(link => <External key={link.href} href={link.href}>{link.label}<span className="sr-only"> for {project.name}</span></External>)}
     </div>
-  </article>;
+  </li>;
 }
 
 export function PublicationRow({ paper }: { paper: Publication }) {
