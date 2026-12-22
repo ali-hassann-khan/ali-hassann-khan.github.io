@@ -1,0 +1,60 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const projectNames = ['Ataraxia', 'CacheRLM', 'SwarmFL', 'ITALIX.ai', 'CausalPerturb-Bench', 'Evolving Escape City'];
+
+test('content, verified links and public CV', async ({ page, request }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveText('Ali Hassan Khan');
+  await expect(page.locator('#work h3')).toHaveText(projectNames);
+  await expect(page.locator('#work a[href*="github.com"]')).toHaveCount(6);
+  await expect(page.locator('#work')).not.toContainText(/RAG|DocFlow|Developer Memory/);
+  await expect(page.locator('#publications .status')).toHaveText(['Published', 'Accepted', 'Accepted']);
+  await expect(page.locator('body')).not.toContainText('Before Words');
+  const cv = await request.get('/Ali-Hassan-Khan-CV.pdf');
+  expect(cv.ok()).toBeTruthy();
+  expect(cv.headers()['content-type']).toContain('application/pdf');
+  expect((await cv.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  expect(errors).toEqual([]);
+});
+
+test('navigation, direct reload, legacy route and project notes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('navigation').getByRole('link', { name: 'Publications' }).click();
+  await expect(page).toHaveURL(/#publications$/);
+  await page.reload();
+  await expect(page.locator('#pub-title')).toBeInViewport();
+  await page.goto('/#/research/ataraxia');
+  await expect(page.locator('#ataraxia')).toBeInViewport();
+  await page.locator('#ataraxia summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#ataraxia details')).toHaveAttribute('open', '');
+});
+
+test('theme persists and clipboard citation includes correct status', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.locator('.publication').first().getByRole('button').click();
+  await expect(page.locator('.publication').first().getByRole('status')).toHaveText('Citation copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Published');
+});
+
+for (const width of [320, 390, 768, 1024, 1440]) {
+  test(`responsive and accessibility at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+    expect(results.violations).toEqual([]);
+    await page.getByRole('button', { name: 'Switch to light mode' }).click();
+    expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
+  });
+}
