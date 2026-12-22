@@ -12,7 +12,7 @@ test('content, verified links and public CV', async ({ page, request }) => {
   await expect(page.locator('#work a[href*="github.com"]')).toHaveCount(6);
   await expect(page.locator('#work')).not.toContainText(/RAG|DocFlow|Developer Memory/);
   await expect(page.locator('#publications .status')).toHaveText(['Published', 'Accepted', 'Accepted']);
-  await expect(page.locator('body')).not.toContainText('Before Words');
+  await expect(page.locator('#publications')).not.toContainText(/Submitted|Under review/i);
   const cv = await request.get('/Ali-Hassan-Khan-CV.pdf');
   expect(cv.ok()).toBeTruthy();
   expect(cv.headers()['content-type']).toContain('application/pdf');

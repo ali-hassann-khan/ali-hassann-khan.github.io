@@ -9,7 +9,7 @@ try {
   body { font: 10.25pt/1.35 Arial, sans-serif; color: #222; margin: 0; }
   h1 { font-size: 25pt; margin: 0 0 2pt; } h2 { font-size: 13pt; border-bottom: 1px solid #aaa; padding-bottom: 3pt; margin: 14pt 0 7pt; }
   h3 { margin: 0; font-size: 11pt; } p { margin: 1pt 0 4pt; } a { color: #222; } .entry { break-inside: avoid; margin-bottom: 6pt; }
-  .date { float: right; font-size: 9pt; color: #555; } .contact { font-size: 9pt; } .page-two { break-before: page; } 
+  .date { float: right; font-size: 9pt; color: #555; } .contact { font-size: 9pt; } .page-two { break-before: page; }
   </style></head><body><h1>${profile.name}</h1><p>AI &amp; Software Engineer · Lahore, Pakistan</p>
   <p class="contact"><a href="mailto:${profile.email}">${profile.email}</a> · <a href="${profile.github}">GitHub</a> · <a href="${profile.linkedin}">LinkedIn</a> · <a href="https://ali-hassann-khan.github.io/">Portfolio</a></p>
   <h2>Education</h2><div class="entry"><span class="date">${education.date}</span><h3>${education.degree}</h3><p>${education.institution} · ${education.graduation} · CGPA ${education.cgpa}</p></div>
