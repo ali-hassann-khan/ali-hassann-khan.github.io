@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Ali Hassan Khan',
   role: 'AI & Software Engineer',
-  introduction: "I’m a final-year Computer Science student at FAST-NUCES, working across AI systems, software engineering and machine learning research. I’m interested in building intelligent systems and understanding how they work beneath the surface.",
+  introduction: "I build intelligent systems, explore language models, and work on challenging engineering problems.",
   email: 'alihassan.khann1@gmail.com',
   github: 'https://github.com/ali-hassann-khan',
   linkedin: 'https://www.linkedin.com/in/ali-hassan10/',
@@ -13,6 +13,7 @@ export type Project = {
   slug: string;
   name: string;
   description: string;
+  summary: string;
   tags: string[];
   links: Link[];
   detail: string;
@@ -24,6 +25,7 @@ export const projects: Project[] = [
   {
     slug: 'ataraxia', name: 'Ataraxia',
     description: 'A final-year research prototype for personalized short-video recommendations using semantic and affective video signals, vector representations and a mobile app.',
+    summary: 'Personalized short-video recommendations through semantic and affective modelling.',
     tags: ['Multimodal AI', 'FastAPI', 'React Native', 'Preference modelling'],
     links: [repository('Ataraxia')],
     detail: 'The repository brings together video annotation, dense text embeddings, a PostgreSQL/pgvector catalogue, preference onboarding and a mobile application. The components support ongoing research into personalized ranking.',
@@ -31,6 +33,7 @@ export const projects: Project[] = [
   {
     slug: 'cacherlm', name: 'CacheRLM',
     description: 'An experimental testbed for recursive language model execution and vLLM prefix-cache reuse, exploring adaptive KV-cache management.',
+    summary: 'An experimental testbed for recursive language model execution and efficient inference.',
     tags: ['RLMs', 'vLLM', 'KV cache'],
     links: [repository('cacherlm')],
     detail: 'Builds on the upstream RLM package to investigate child-response dataflow, execution reliability and stock prefix-cache measurements. Adaptive cache management is a research objective.',
@@ -38,6 +41,7 @@ export const projects: Project[] = [
   {
     slug: 'swarmfl', name: 'SwarmFL',
     description: 'An experimental open-source framework for cost-aware specialist model collaboration, co-maintained with Saad Bin Ather and Muhammad Saif.',
+    summary: 'An open-source framework for federated specialist model collaboration.',
     tags: ['Federated learning', 'Flower', 'Python'],
     links: [repository('SwarmFL'), { label: 'PyPI', href: 'https://pypi.org/project/swarmfl/' }, { label: 'Docs', href: 'https://swarmfl.readthedocs.io/en/latest/' }],
     detail: 'Maintained with Saad Bin Ather and Muhammad Saif. The framework uses Flower for federated collaboration, consultation and dynamic prediction fusion.',
@@ -45,6 +49,7 @@ export const projects: Project[] = [
   {
     slug: 'italix', name: 'ITALIX.ai',
     description: 'I contributed to Saad Bin Ather’s local-first AI gateway for model routing and evaluation-gated adaptation, with adapters still experimental and savings unmeasured.',
+    summary: 'Contributing to local-first AI infrastructure, intelligent routing and controlled model adaptation.',
     tags: ['MLX', 'LoRA', 'Model routing'],
     links: [repository('italix.ai')],
     detail: 'Original project by Saad Bin Ather. I contributed to the model-learning pipeline, hybrid triage, multi-model inference and dataset audit tooling. Adapters remain experimental and savings are unmeasured.',
@@ -52,6 +57,7 @@ export const projects: Project[] = [
   {
     slug: 'causalperturb', name: 'CausalPerturb-Bench',
     description: 'A benchmark extending SCCVAE and GEARS to compare graph-based and graph-free gene-expression predictions on unseen perturbations, with inconclusive development evidence.',
+    summary: 'Benchmarking causal graphs for genetic perturbation prediction.',
     tags: ['GNNs', 'Causal discovery', 'PyTorch'],
     links: [repository('CausalPerturb-Bench')],
     detail: 'The project adds split preparation, graph discovery, graph and graph-free predictors, and evaluation to upstream SCCVAE (Liu, Zhang and Uhler) and GEARS (Roohani, Huang and Leskovec). Development evidence remains inconclusive.',
@@ -59,6 +65,7 @@ export const projects: Project[] = [
   {
     slug: 'escape-city', name: 'Evolving Escape City',
     description: 'An interactive stealth simulation with procedurally generated environments and AI agents that navigate, search, coordinate and pursue the player.',
+    summary: 'An interactive simulation of adaptive, autonomous AI agents.',
     tags: ['A*', 'Genetic algorithms', 'Behaviour trees', 'React'],
     links: [repository('AI-Stealth-Game')],
     detail: 'A browser-based simulation combining search, a custom game loop, agent coordination and genetic-algorithm adaptation across rounds.',
