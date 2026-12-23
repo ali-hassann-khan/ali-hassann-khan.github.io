@@ -99,7 +99,7 @@ export const publications: Publication[] = [
     title: 'A Hybrid Hierarchical 1D-CNN–BiLSTM Framework for Extractive Summarization of Biomedical and Clinical Text',
     authors: ['Saad Bin Ather', 'Muhammad Saif', 'Ali Hassan Khan', 'Manzer Abbas', 'Hajra Waheed'],
     venue: '2026 International Conference on Frontiers of Information Technology (FIT 2026)',
-    status: 'Accepted', links: [],
+    status: 'Accepted', links: [{ label: 'Preprint', href: 'https://arxiv.org/abs/2609.13481' }],
   },
 ];
 

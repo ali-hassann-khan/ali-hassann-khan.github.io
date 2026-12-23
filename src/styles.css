@@ -31,6 +31,7 @@ nav { display: flex; gap: 22px; margin-left: auto; }
 nav a { color: var(--secondary); min-height: 44px; display: flex; align-items: center; gap: 4px; font-size: 14px; }
 nav a:hover, nav a[aria-current="location"] { color: var(--text); }
 nav a[aria-current="location"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+html:not([data-interactive]) .theme, html:not([data-interactive]) .copy-button { visibility: hidden; }
 .theme { font-size: 21px; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 7px; color: var(--secondary); }
 .theme:hover { color: var(--text); background: var(--surface); }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 222px; gap: 48px; padding: 64px 0 54px; align-items: center; }
@@ -151,28 +152,30 @@ nav a[aria-current="location"] { text-decoration: underline; text-decoration-thi
   --motion-slide: cubic-bezier(.22, .75, .25, 1);
   --motion-fast: 180ms;
   --motion-regular: 320ms;
-  --motion-entrance: 560ms;
+  --motion-entrance: 500ms;
+  --motion-palette: cubic-bezier(.35, .05, .18, 1);
+  --motion-guide: cubic-bezier(.22, .8, .25, 1);
 }
 
 /* The name opens like type rising from the baseline; the rest settles in sequence. */
 .name-piece { white-space: nowrap; }
 .name-mask { display: inline-block; overflow: hidden; vertical-align: bottom; }
-.name-mask > span { display: block; animation: name-reveal 620ms var(--motion-out) backwards; }
-.name-piece:nth-child(2) .name-mask > span { animation-delay: 65ms; }
-.name-piece:nth-child(3) .name-mask > span { animation-delay: 130ms; }
+.name-mask > span { display: block; animation: name-reveal 560ms var(--motion-out) backwards; }
+.name-piece:nth-child(2) .name-mask > span { animation-delay: 45ms; }
+.name-piece:nth-child(3) .name-mask > span { animation-delay: 90ms; }
 @keyframes name-reveal {
   from { transform: translateY(105%); }
   to { transform: translateY(0); }
 }
-.hero .role { animation: hero-text-in 490ms var(--motion-out) 110ms backwards; }
-.hero .intro { animation: hero-text-in var(--motion-entrance) var(--motion-out) 185ms backwards; }
-.hero-links > a { animation: hero-text-in 420ms var(--motion-out) backwards; }
-.hero-links > a:nth-child(1) { animation-delay: 245ms; }
-.hero-links > a:nth-child(2) { animation-delay: 285ms; }
-.hero-links > a:nth-child(3) { animation-delay: 325ms; }
-.hero-links > a:nth-child(4) { animation-delay: 365ms; }
+.hero .role { animation: hero-text-in 430ms var(--motion-out) 85ms backwards; }
+.hero .intro { animation: hero-text-in var(--motion-entrance) var(--motion-out) 130ms backwards; }
+.hero-links > a { animation: hero-text-in 380ms var(--motion-out) backwards; }
+.hero-links > a:nth-child(1) { animation-delay: 180ms; }
+.hero-links > a:nth-child(2) { animation-delay: 220ms; }
+.hero-links > a:nth-child(3) { animation-delay: 260ms; }
+.hero-links > a:nth-child(4) { animation-delay: 300ms; }
 @keyframes hero-text-in {
-  from { transform: translateY(8px); clip-path: inset(0 0 100% 0); }
+  from { transform: translateY(8px); clip-path: inset(0 0 45% 0); }
   to { transform: translateY(0); clip-path: inset(0 0 0 0); }
 }
 .hero-links > a:focus-visible { animation: none; }
@@ -184,12 +187,12 @@ nav a[aria-current="location"] { text-decoration: underline; text-decoration-thi
 .hero-aside::before {
   content: ''; position: absolute; inset: 0 auto 0 -1px; width: 1px;
   background: var(--line); transform-origin: top;
-  animation: draw-rule 660ms var(--motion-out) 150ms backwards;
+  animation: draw-rule 580ms var(--motion-out) 110ms backwards;
 }
-.hero-aside > * { animation: aside-in 520ms var(--motion-out) 240ms backwards; }
-.hero-aside > :nth-child(3) { animation-delay: 300ms; }
-.hero-aside > :nth-child(4) { animation-delay: 350ms; }
-@keyframes aside-in { from { transform: translateX(-8px); clip-path: inset(0 100% 0 0); } to { transform: translateX(0); clip-path: inset(0 0 0 0); } }
+.hero-aside > * { animation: aside-in 450ms var(--motion-out) 165ms backwards; }
+.hero-aside > :nth-child(3) { animation-delay: 210ms; }
+.hero-aside > :nth-child(4) { animation-delay: 250ms; }
+@keyframes aside-in { from { transform: translateX(-8px); clip-path: inset(0 30% 0 0); } to { transform: translateX(0); clip-path: inset(0 0 0 0); } }
 @keyframes draw-rule { from { transform: scale(0); } to { transform: scale(1); } }
 
 /* One-time viewport choreography. The resting DOM is always fully readable. */
@@ -228,7 +231,16 @@ nav[data-indicator] a[aria-current="location"] { text-decoration: none; }
 nav[data-indicator] .nav-indicator { opacity: 1; }
 nav[data-indicator="animated"] .nav-indicator { transition: transform var(--motion-regular) var(--motion-slide); }
 nav a:hover { text-decoration: none; }
-nav a:not([aria-current]):hover { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 6px; }
+nav a { position: relative; }
+nav a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px;
+  background: var(--muted); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--motion-fast) var(--motion-out); pointer-events: none;
+}
+nav a:not([aria-current]):focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  nav a:not([aria-current]):hover::after { transform: scaleX(1); }
+}
 .wordmark:hover { text-decoration: none; }
 .wordmark:active, .theme:active, .links button:active { transform: scale(.96); }
 .theme-glyph { display: inline-block; animation: glyph-in 340ms var(--motion-out) backwards; }
@@ -277,14 +289,14 @@ a:hover .arrow-up, a:focus-visible .arrow-up { transform: translateY(-3px); }
 }
 .copy-button { min-width: 87px; justify-content: flex-start; }
 .copy-label { display: inline-block; }
-.copy-button:has(.copy-label) .copy-label { animation: copy-label-in var(--motion-fast) var(--motion-out) backwards; }
+.copy-button .copy-label { animation: copy-label-in var(--motion-fast) var(--motion-out) backwards; }
 @keyframes copy-label-in { from { transform: translateY(4px); } to { transform: translateY(0); } }
 
 /* Snapshots reveal the next palette from the control itself. */
 ::view-transition { pointer-events: none; }
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
 ::view-transition-old(root) { animation: none; z-index: 1; }
-::view-transition-new(root) { z-index: 2; animation: palette-reveal 520ms var(--motion-slide) both; }
+::view-transition-new(root) { z-index: 2; animation: palette-reveal 580ms var(--motion-palette) both; }
 @keyframes palette-reveal {
   from { clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0%)); }
   to { clip-path: circle(var(--theme-radius, 150vmax) at var(--theme-x, 50%) var(--theme-y, 0%)); }
@@ -295,4 +307,54 @@ a:hover .arrow-up, a:focus-visible .arrow-up { transform: translateY(-3px); }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
   .project-row:hover .project-name a, .project-row:hover .project-number, .project-row:focus-within .project-number { transform: none; }
   .arrow-down, .arrow-up, .wordmark:active, .theme:active, .links button:active { transform: none !important; }
+}
+
+/* One surface moves between rows; the numbered index rolls within its baseline. */
+.project-list { position: relative; isolation: isolate; }
+.project-list::before {
+  content: ''; position: absolute; inset: 0 -10px auto; height: 1px; z-index: -1;
+  background: var(--surface); opacity: 0; pointer-events: none;
+  transform: translateY(var(--guide-y, 0px)) scaleY(var(--guide-height, 0));
+  transform-origin: top;
+  transition: transform 300ms var(--motion-guide), opacity var(--motion-fast) var(--motion-out);
+}
+.project-list[data-guide="entering"]::before { transition: none; }
+.project-list[data-guide="active"]::before { opacity: .85; }
+.project-list[data-guide] .project-row::after { display: none; }
+.project-index-mask {
+  display: inline-block; position: relative; overflow: hidden; vertical-align: top;
+  height: 1.35em; line-height: 1.35;
+}
+.project-index-mask > span, .project-index-mask::after {
+  display: block; transition: transform var(--motion-regular) var(--motion-out);
+}
+.project-index-mask::after { content: attr(data-number); position: absolute; inset: 0; transform: translateY(100%); }
+.project-row:focus-within .project-index-mask > span { transform: translateY(-100%); }
+.project-row:focus-within .project-index-mask::after { transform: translateY(0); }
+@media (hover: hover) and (pointer: fine) {
+  .project-row:hover .project-index-mask > span { transform: translateY(-100%); }
+  .project-row:hover .project-index-mask::after { transform: translateY(0); }
+}
+
+/* Existing publication and experience rules participate in the same reading rhythm. */
+.publication:not(:last-child), .experience-row + .experience-row { position: relative; }
+.publication:not(:last-child) { border-bottom-color: transparent; }
+.experience-row + .experience-row { border-top-color: transparent; }
+.publication:not(:last-child)::after, .experience-row + .experience-row::before {
+  content: ''; position: absolute; left: 0; right: 0; height: 1px;
+  background: var(--line); transform-origin: left; pointer-events: none;
+}
+.publication:not(:last-child)::after { bottom: -1px; }
+.experience-row + .experience-row::before { top: -1px; }
+.publication.motion-enter:not(:last-child)::after,
+.experience-row.motion-enter + .experience-row.motion-enter::before {
+  animation: draw-horizontal 480ms var(--motion-out) var(--enter-delay, 0ms) backwards;
+}
+.publication.motion-enter .status span {
+  animation: draw-rule 400ms var(--motion-out) calc(var(--enter-delay, 0ms) + 70ms) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-list::before, .project-index-mask > span, .project-index-mask::after { transition: none !important; }
+  .project-row:hover .project-index-mask > span, .project-row:focus-within .project-index-mask > span { transform: none; }
+  .project-row:hover .project-index-mask::after, .project-row:focus-within .project-index-mask::after { transform: translateY(100%); }
 }

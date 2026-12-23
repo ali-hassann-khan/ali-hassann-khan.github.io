@@ -10,7 +10,7 @@ export function External({ href, children }: { href: string; children: ReactNode
 export function ProjectRow({ project, index }: { project: Project; index: number }) {
   const [repository, ...resources] = project.links;
   return <li className="project-row" id={project.slug}>
-    <span className="project-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+    <span className="project-number" aria-hidden="true"><span className="project-index-mask" data-number={String(index + 1).padStart(2, '0')}><span>{String(index + 1).padStart(2, '0')}</span></span></span>
     <h3 className="project-name">
       <External href={repository.href}><span className="project-title">{project.name}</span><span className="sr-only"> on GitHub</span></External>
     </h3>

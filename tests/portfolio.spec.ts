@@ -119,3 +119,39 @@ test('rapid theme changes preserve the final choice and scrolling reveals all pr
   await expect(page.locator('#work .project-title')).toHaveText(projectNames);
   await expect(page.getByRole('navigation').getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'location');
 });
+
+test('critical portfolio content and links remain available before JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveText('Ali Hassan Khan');
+  await expect(page.locator('#work .project-title')).toHaveText(projectNames);
+  await expect(page.locator('#publications .publication')).toHaveCount(3);
+  await expect(page.locator('#experience .experience-row')).toHaveCount(4);
+  await expect(page.getByRole('link', { name: 'Download CV' })).toHaveAttribute('href', '/Ali-Hassan-Khan-CV.pdf');
+  await expect(page.locator('.theme')).toBeHidden();
+  await page.getByRole('navigation').getByRole('link', { name: 'Experience' }).click();
+  await expect(page.locator('#experience-title')).toBeInViewport();
+  await context.close();
+});
+
+test('the project guide follows interrupted pointer movement and keyboard focus', async ({ page }) => {
+  await page.goto('/#work');
+  const list = page.locator('.project-list');
+  const rows = list.locator('.project-row');
+  await rows.nth(0).hover();
+  await expect(list).toHaveAttribute('data-guide', 'active');
+  const first = await list.evaluate(element => element.style.getPropertyValue('--guide-y'));
+  await rows.nth(2).hover();
+  await rows.nth(1).hover();
+  const position = await rows.nth(1).evaluate(element => element.getBoundingClientRect().top - element.parentElement!.getBoundingClientRect().top);
+  await expect.poll(() => list.evaluate(element => Number.parseFloat(element.style.getPropertyValue('--guide-y')))).toBeCloseTo(position, 1);
+  expect(await list.evaluate(element => element.style.getPropertyValue('--guide-y'))).not.toBe(first);
+  await page.mouse.move(5, 100);
+  await expect(list).toHaveAttribute('data-guide', 'idle');
+  await page.keyboard.press('Tab');
+  await rows.nth(4).getByRole('link').first().focus();
+  await expect(list).toHaveAttribute('data-guide', 'active');
+  const focusedPosition = await rows.nth(4).evaluate(element => element.getBoundingClientRect().top - element.parentElement!.getBoundingClientRect().top);
+  await expect.poll(() => list.evaluate(element => Number.parseFloat(element.style.getPropertyValue('--guide-y')))).toBeCloseTo(focusedPosition, 1);
+});
